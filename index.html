@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MM999 | Time &amp; Price Research — Verified Scorecard</title>
+<style>
+  :root{--bg:#0e0e11;--card:#15151a;--sub:#111116;--border:#2b2b34;--ink:#f3f3f5;--muted:#9ca3af;--gold:#c9a24b;--gold2:#e5c573;--green:#2ee59d;--red:#ff6b7a}
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.5;-webkit-font-smoothing:antialiased}
+  main{max-width:1000px;margin:0 auto;padding:28px 18px 48px}
+  .gold{color:var(--gold)}
+  .hero{text-align:center;padding:34px 20px 30px;background:var(--card);border:1px solid var(--border);border-radius:18px}
+  .emblem{width:54px;height:54px;border-radius:50%;border:1.5px solid rgba(201,162,75,.55);background:var(--bg);display:inline-flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:var(--gold);margin-bottom:14px}
+  .eyebrow{font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);font-weight:700}
+  h1{margin:8px 0 10px;font-size:clamp(26px,4vw,38px);line-height:1.12;letter-spacing:-.02em}
+  .lead{max-width:640px;margin:0 auto;color:var(--muted);font-size:14px}
+  .ctas{margin-top:20px;display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+  .btn{display:inline-block;padding:11px 20px;border-radius:10px;text-decoration:none;font-weight:600;font-size:14px}
+  .btn-gold{background:var(--gold);color:#14120c}
+  .btn-out{border:1px solid #3a3a46;color:var(--ink);background:var(--bg)}
+  .card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:22px;margin-top:20px}
+  .vhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px}
+  .qgrp{display:inline-flex;gap:3px;padding:3px;border-radius:9px;background:var(--sub);border:1px solid var(--border)}
+  .qbtn{background:transparent;border:1px solid transparent;color:var(--muted);font-family:ui-monospace,monospace;font-size:12px;font-weight:700;padding:5px 11px;border-radius:6px;cursor:pointer}
+  .qbtn.on{background:rgba(201,162,75,.16);border-color:rgba(201,162,75,.55);color:var(--gold2)}
+  .vwrap{position:relative;border-radius:12px;overflow:hidden;border:1px solid rgba(201,162,75,.45);background:#000}
+  video{width:100%;display:block;aspect-ratio:16/9;background:#000}
+  .vbadge{pointer-events:none;position:absolute;top:12px;right:12px;padding:4px 9px;border-radius:6px;background:rgba(0,0,0,.74);border:1px solid rgba(201,162,75,.45);font:700 10px ui-monospace,monospace;color:var(--gold2);letter-spacing:.06em}
+  .chaps{display:grid;grid-template-columns:repeat(auto-fit,minmax(108px,1fr));gap:8px;margin-top:12px}
+  .chap{text-align:left;background:var(--sub);border:1px solid var(--border);border-radius:9px;padding:8px 10px;color:var(--muted);font-size:11px;cursor:pointer}
+  .chap:hover{border-color:rgba(201,162,75,.55)}
+  .chap b{display:block;font-family:ui-monospace,monospace;color:var(--gold);margin-bottom:2px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:20px}
+  .step{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:18px}
+  .step h3{margin:5px 0 6px;font-size:14px}
+  .step p{margin:0;color:var(--muted);font-size:12.5px}
+  .kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:12px;margin-top:14px}
+  .kpi{background:var(--sub);border:1px solid var(--border);border-radius:12px;padding:15px}
+  .kpi.feat{border-color:rgba(201,162,75,.5)}
+  .kpi-v{font-size:26px;font-weight:800;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+  .muted{color:var(--muted);font-size:12.5px}
+  .curve{margin-top:16px;background:var(--sub);border:1px solid var(--border);border-radius:12px;padding:12px;overflow-x:auto}
+  .tiers{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-top:14px}
+  .tier{background:var(--sub);border:1px solid var(--border);border-radius:13px;padding:18px}
+  .tier.feat{border-color:rgba(201,162,75,.6)}
+  .tier ul{padding-left:18px;margin:12px 0 0;color:#c2c6d1;font-size:13px;line-height:1.7}
+  table{width:100%;border-collapse:collapse;font-size:13px;margin-top:12px}
+  th,td{padding:10px 8px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+  th{color:var(--muted);font-weight:500;font-size:12px}
+  .pill{display:inline-block;font-size:10.5px;padding:2px 8px;border-radius:99px;font-weight:700;letter-spacing:.04em}
+  .p-win{background:#14532d;color:#86efac}.p-loss{background:#450a0a;color:#fca5a5}.p-invalidated{background:#451a03;color:#fcd34d}.p-pending{background:rgba(201,162,75,.2);color:var(--gold2)}.p-skipped,.p-breakeven{background:#27272a;color:#d4d4d8}
+  .hdr-row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:8px}
+  .live-tag{font:600 11px ui-monospace,monospace;color:var(--muted)}
+</style>
+</head>
+<body>
+<main>
+  <section class="hero">
+    <div class="emblem">999</div>
+    <div class="eyebrow" id="b-brand">MM999 | Time &amp; Price Research</div>
+    <h1>Exact Timing Windows. Flexible Execution.</h1>
+    <p class="lead">Pre-market New York clock windows on <strong>NQ1!, ES1! &amp; YM1!</strong> posted BEFORE price strikes (zero entry delay). DOL targets follow on 3-candle swing validation. Structural Swing High/Low SL; zero deleted logs.</p>
+    <div class="ctas">
+      <a class="btn btn-gold" id="b-free" href="https://t.me/MMTIME999" target="_blank" rel="noopener">Join Free Proof Channel</a>
+      <a class="btn btn-out" id="b-dm" href="https://t.me/MMTIME999" target="_blank" rel="noopener">DM @MMTIME999</a>
+    </div>
+  </section>
+
+  <section class="card">
+    <div class="vhead">
+      <div>
+        <div class="eyebrow">Model Overview &amp; 3D Branding Video · 2:08 · Up to 4K UHD</div>
+        <h2 style="margin:4px 0 0;font-size:20px">How MM999 Times the Session Swing</h2>
+      </div>
+      <div class="qgrp" role="group" aria-label="Video quality">
+        <button type="button" class="qbtn" data-q="4k" data-src="mm999_intro_4k.mp4" data-label="4K UHD (3840×2160)">4K</button>
+        <button type="button" class="qbtn on" data-q="1080p" data-src="mm999_intro_1080p.mp4" data-label="1080p Full HD">1080p</button>
+        <button type="button" class="qbtn" data-q="720p" data-src="mm999_intro_720p.mp4" data-label="720p HD">720p</button>
+        <button type="button" class="qbtn" data-q="480p" data-src="mm999_intro_480p.mp4" data-label="480p Data Saver">480p</button>
+      </div>
+    </div>
+    <div class="vwrap">
+      <video id="mv" controls controlsList="nodownload" preload="metadata" playsinline src="mm999_intro_1080p.mp4"></video>
+      <div id="vb" class="vbadge">1080p Full HD</div>
+    </div>
+    <div class="chaps">
+      <button type="button" class="chap" data-seek="0"><b>0:00</b>Intro</button>
+      <button type="button" class="chap" data-seek="15.1"><b>0:15</b>Zero Delay</button>
+      <button type="button" class="chap" data-seek="31.2"><b>0:31</b>Flexible Rules</button>
+      <button type="button" class="chap" data-seek="47.0"><b>0:47</b>Example 01</button>
+      <button type="button" class="chap" data-seek="64.1"><b>1:04</b>Example 02</button>
+      <button type="button" class="chap" data-seek="84.0"><b>1:24</b>Living Ledger</button>
+      <button type="button" class="chap" data-seek="108.3"><b>1:48</b>Access Tiers</button>
+    </div>
+  </section>
+
+  <section class="steps">
+    <div class="step"><div class="eyebrow">Step 01 · Pre-Market</div><h3>Clock Posted Before It Strikes</h3><p>Exact New York swing window, asset, preferred bias, and risk flags go out ahead of time—zero entry delay.</p></div>
+    <div class="step"><div class="eyebrow">Step 02 · Execution</div><h3>With-Bias vs. Counter-Bias DOL</h3><p>Enter on the 3-candle swing with structural Swing High/Low SL. Counter-bias flips exit at the nearest DOL.</p></div>
+    <div class="step"><div class="eyebrow">Step 03 · Audit</div><h3>Honest Win / Loss Ledger</h3><p>Every win, loss, invalidation, and skipped day stays logged publicly—nothing deleted or edited.</p></div>
+  </section>
+
+  <section class="card">
+    <div class="hdr-row">
+      <div>
+        <h2 style="margin:0;font-size:20px">Public Verified Scorecard</h2>
+        <div class="muted">Auto-calculated from resolved NQ / ES / YM dispatches.</div>
+      </div>
+      <div class="live-tag" id="b-updated"></div>
+    </div>
+    <div class="kpis" id="b-kpis"></div>
+    <div class="curve" id="b-curve"></div>
+  </section>
+
+  <section class="card">
+    <h2 style="margin:0;font-size:20px">Access Tiers</h2>
+    <div class="tiers" id="b-tiers"></div>
+  </section>
+
+  <section class="card" style="overflow-x:auto">
+    <h2 style="margin:0;font-size:20px">Public Audit Log</h2>
+    <table>
+      <thead><tr><th>Date</th><th>Window (ET)</th><th>Asset</th><th>Call</th><th>Outcome</th><th style="text-align:right">R</th><th>Notes</th></tr></thead>
+      <tbody id="b-rows"></tbody>
+    </table>
+  </section>
+
+  <section class="card muted" id="b-disc"></section>
+</main>
+
+<script id="embedded-ledger" type="application/json">{"updatedAt":"2026-12-25","brand":"MM999 | Time & Price Research","handle":"@MMTIME999","freeUrl":"https://t.me/MMTIME999","foundingPrice":29,"standardPrice":59,"disclaimer":"All content published by MM999 | Time & Price Research is strictly for educational and market-research purposes and does not constitute financial, investment, or trading advice. Futures trading involves substantial risk of loss. Past logged performance does not guarantee future results. Always manage your own risk.","calls":[{"id":"seed-2026-10-20-ym","date":"2026-10-20","time":"10:20:00 AM","asset":"YM1!","contract":"YMZ2026","pivot":"LOW","direction":"LONG","outcome":"win","rMultiple":4.97,"mfeR":5.9,"note":"YMZ2026 zero-delay 3-candle: 10:22 swing low (52,644), 3rd-bar close 10:23 (52,684, risk 40 pts). TP1 52,883 hit 10:50 (+4.97R; MFE 52,920 = +5.90R)."},{"id":"seed-2026-10-21-skip","date":"2026-10-21","time":"—","asset":"NONE","contract":"","pivot":"—","direction":"—","outcome":"skipped","rMultiple":null,"mfeR":null,"note":"Model flagged skip day — no asset traded; logged for discipline without affecting NQ/ES/YM stats."},{"id":"seed-2026-10-22-nq","date":"2026-10-22","time":"09:57:00 AM","asset":"NQ1!","contract":"NQZ2026","pivot":"LOW","direction":"LONG","outcome":"loss","rMultiple":-1,"mfeR":2.02,"note":"NQZ2026 zero-delay: Orig long hit +2.02R MFE (29,594.75 @ 10:03 HOD) before breaking SL 29,530.50 @ 10:05 (-1R)."},{"id":"seed-2026-10-22-nq-rev","date":"2026-10-22","time":"10:03:00 AM","asset":"NQ1!","contract":"NQZ2026","pivot":"HIGH","direction":"SHORT","outcome":"win","rMultiple":13.94,"mfeR":14.5,"note":"NQZ2026 zero-delay flexible flip: 10:03 HOD swing high (29,594.75), 3rd-bar close 10:04 (29,558.50, risk 36.25 pts). Target 29,053 hit 15:02 (+13.94R; MFE 29,033 = +14.50R)."},{"id":"seed-2026-10-23-nq","date":"2026-10-23","time":"10:09:00 AM","asset":"NQ1!","contract":"NQZ2026","pivot":"LOW","direction":"LONG","outcome":"loss","rMultiple":-1,"mfeR":0.63,"note":"NQZ2026 zero-delay 3-candle: 10:11 low (29,142.50), 3rd-bar close 10:12 (29,167.50). Hit SL 10:16 (-1R; MFE +0.63R)."},{"id":"seed-2026-10-27-es","date":"2026-10-27","time":"11:26:00 AM","asset":"ES1!","contract":"ESZ2026","pivot":"LOW","direction":"LONG","outcome":"loss","rMultiple":-1,"mfeR":0,"note":"ESZ2026 zero-delay 3-candle: 11:28 swing low (7,755.25), 3rd-bar close 11:29 (7,757.00). Swept 11:30 (-1R). Re-entry 11:34 low reached +7.11R MFE (7,772) before 12:43."},{"id":"seed-2026-12-02-ym","date":"2026-12-02","time":"11:19:23 AM","asset":"YM1!","contract":"YMZ2026","pivot":"HIGH","direction":"SHORT","outcome":"loss","rMultiple":-1,"mfeR":1.73,"note":"YMZ2026 zero-delay 3-candle (NFP): 11:20 swing high (51,400), 3rd-bar close 11:21 (51,370). Hit +1.73R MFE (51,318) before sweeping SL 11:27 (-1R)."},{"id":"seed-2026-12-15-es","date":"2026-12-15","time":"10:16:00 AM","asset":"ES1!","contract":"ESZ2026","pivot":"LOW","direction":"LONG","outcome":"invalidated","rMultiple":0,"mfeR":null,"note":"ESZ2026 audited: Invalidated — stood down. Price collapsed to 6,896.75 (15:59); discipline saved capital."},{"id":"seed-2026-12-16-nq","date":"2026-12-16","time":"10:55:43 AM","asset":"NQ1!","contract":"NQZ2026","pivot":"HIGH","direction":"SHORT","outcome":"loss","rMultiple":-1,"mfeR":1.67,"note":"NQZ2026 zero-delay 3-candle (rollover): 10:57 swing high (26,026), 3rd-bar close 10:58 (25,940). Hit +1.67R MFE (25,796 @ 11:11) before reclaiming SL 11:46 (-1R)."},{"id":"seed-2026-12-17-ym","date":"2026-12-17","time":"10:40:00 AM","asset":"YM1!","contract":"YMH2027","pivot":"LOW","direction":"LONG","outcome":"win","rMultiple":4.29,"mfeR":13.19,"note":"YMH2027 zero-delay 3-candle: EXACT rest-of-day low 49,000 (@ 10:40), 3rd-bar close 10:41 (49,031, risk 31 pts). TP1 49,164 hit 11:22 (+4.29R; MFE 49,440 = +13.19R)."},{"id":"seed-2026-12-18-ym","date":"2026-12-18","time":"10:23:00 AM","asset":"YM1!","contract":"YMH2027","pivot":"LOW","direction":"LONG","outcome":"win","rMultiple":6.71,"mfeR":12.71,"note":"YMH2027 zero-delay 3-candle (flexible flip): EXACT rest-of-day low 49,779 (@ 10:23), 3rd-bar close 10:24 (49,813, risk 34 pts). TP1 50,041 hit 10:59 (+6.71R; MFE 50,245 = +12.71R)."}]}</script>
+<script>
+(function(){
+  var v=document.getElementById('mv'),vb=document.getElementById('vb');
+  document.querySelectorAll('.qbtn').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=v.currentTime||0,p=!v.paused&&!v.ended,r=v.playbackRate||1;
+      document.querySelectorAll('.qbtn').forEach(function(x){x.classList.toggle('on',x===b)});
+      vb.textContent=b.dataset.label||b.textContent;
+      v.src=b.dataset.src;v.load();
+      v.addEventListener('loadedmetadata',function o(){
+        v.playbackRate=r;if(t>0&&t<(v.duration||1e9))try{v.currentTime=t}catch(e){}
+        if(p)v.play().catch(function(){});
+        v.removeEventListener('loadedmetadata',o);
+      });
+    });
+  });
+  document.querySelectorAll('[data-seek]').forEach(function(b){
+    b.addEventListener('click',function(){
+      var t=Number(b.dataset.seek)||0;
+      if(v.readyState>=1)v.currentTime=t;
+      else v.addEventListener('loadedmetadata',function o(){v.currentTime=t;v.removeEventListener('loadedmetadata',o)});
+      v.play().catch(function(){});
+    });
+  });
+
+  function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(m){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]})}
+  function stats(list){
+    var wins=0,losses=0,inv=0,skipped=0,mfeHit=0,mfeTot=0,gW=0,gL=0,totalR=0,rCount=0;
+    list.forEach(function(c){
+      if(c.outcome==='win')wins++;
+      else if(c.outcome==='loss')losses++;
+      else if(c.outcome==='invalidated')inv++;
+      else if(c.outcome==='skipped')skipped++;
+      if(typeof c.rMultiple==='number'&&(c.outcome==='win'||c.outcome==='loss'||c.outcome==='breakeven')){
+        rCount++;totalR+=c.rMultiple;if(c.rMultiple>0)gW+=c.rMultiple;else if(c.rMultiple<0)gL+=Math.abs(c.rMultiple);
+      }
+      if(typeof c.mfeR==='number'&&(c.outcome==='win'||c.outcome==='loss'||c.outcome==='breakeven')){
+        mfeTot++;if(c.mfeR>=1.6)mfeHit++;
+      }
+    });
+    var res=wins+losses;
+    return {
+      wins:wins,losses:losses,inv:inv,skipped:skipped,rCount:rCount,totalR:totalR,
+      winRate:res?wins/res*100:null,
+      mfeRate:mfeTot?mfeHit/mfeTot*100:null,mfeHit:mfeHit,mfeTot:mfeTot,
+      pf:gL>0?gW/gL:(gW>0?Infinity:null)
+    };
+  }
+  function renderCurve(list){
+    var pts=[{lbl:'Start',r:0,o:'start'}],acc=0;
+    list.slice().sort(function(a,b){return (a.date+(a.time||'')).localeCompare(b.date+(b.time||''))}).forEach(function(c){
+      if(typeof c.rMultiple==='number'&&(c.outcome==='win'||c.outcome==='loss'||c.outcome==='breakeven')){
+        acc+=c.rMultiple;pts.push({lbl:c.date.slice(5),r:acc,o:c.outcome});
+      }
+    });
+    if(pts.length<2)return '<div class="muted" style="text-align:center;padding:18px">R-curve will appear once trades are resolved.</div>';
+    var W=860,H=200,pl=44,pr=20,pt=18,pb=28;
+    var vals=pts.map(function(p){return p.r}),mn=Math.min(0,Math.min.apply(null,vals)),mx=Math.max(2,Math.max.apply(null,vals));
+    var span=(mx-mn)||1,x=function(i){return pl+(i/(pts.length-1))*(W-pl-pr)},y=function(v){return pt+(1-(v-mn)/span)*(H-pt-pb)};
+    var d=pts.map(function(p,i){return (i?'L':'M')+x(i).toFixed(1)+','+y(p.r).toFixed(1)}).join(' ');
+    var area=d+' L'+x(pts.length-1).toFixed(1)+','+y(0).toFixed(1)+' L'+x(0).toFixed(1)+','+y(0).toFixed(1)+' Z';
+    var dots=pts.map(function(p,i){var col=p.o==='win'?'#2ee59d':(p.o==='loss'?'#ff6b7a':'#c9a24b');return '<circle cx="'+x(i).toFixed(1)+'" cy="'+y(p.r).toFixed(1)+'" r="4.2" fill="'+col+'" stroke="#111116" stroke-width="1.5"/>'}).join('');
+    return '<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;min-width:520px;display:block"><line x1="'+pl+'" y1="'+y(0).toFixed(1)+'" x2="'+(W-pr)+'" y2="'+y(0).toFixed(1)+'" stroke="#2b2b34" stroke-dasharray="4 4"/><path d="'+area+'" fill="rgba(201,162,75,.14)"/><path d="'+d+'" fill="none" stroke="#c9a24b" stroke-width="2.6" stroke-linejoin="round"/>'+dots+'<text x="'+(pl-6)+'" y="'+(y(mx)+4).toFixed(1)+'" text-anchor="end" fill="#9ca3af" font-size="10.5" font-family="monospace">+'+mx.toFixed(0)+'R</text><text x="'+(pl-6)+'" y="'+(y(0)+4).toFixed(1)+'" text-anchor="end" fill="#9ca3af" font-size="10.5" font-family="monospace">0R</text><text x="'+(W-pr)+'" y="'+(H-8)+'" text-anchor="end" fill="#c9a24b" font-size="10.5" font-weight="700" font-family="monospace">Net '+(acc>=0?'+':'')+acc.toFixed(1)+'R</text></svg>';
+  }
+  function render(data,isLive){
+    var list=(data.calls||[]).filter(function(c){return !c.asset||c.asset==='NQ1!'||c.asset==='ES1!'||c.asset==='YM1!'||c.asset==='NONE'});
+    var st=stats(list);
+    var fp=Number(data.foundingPrice)||29,sp=Number(data.standardPrice)||59;
+    var fq=Math.round(fp*3*0.83),sq=Math.round(sp*3*0.84);
+    var handle=String(data.handle||'@MMTIME999');
+    document.getElementById('b-brand').textContent=data.brand||'MM999 | Time & Price Research';
+    document.getElementById('b-free').href=data.freeUrl||'#';
+    document.getElementById('b-dm').href='https://t.me/'+handle.replace(/^@/,'');
+    document.getElementById('b-dm').textContent='DM '+handle;
+    document.getElementById('b-updated').textContent=(isLive?'● Live feed · ':'Snapshot · ')+'Updated '+(data.updatedAt||'')+' · '+list.length+' logged days';
+    document.getElementById('b-kpis').innerHTML=
+      '<div class="kpi"><div class="muted">Strict TP1 Win Rate</div><div class="kpi-v">'+(st.winRate===null?'Building':st.winRate.toFixed(0)+'%')+'</div><div class="muted">'+st.wins+'W / '+st.losses+'L resolved</div></div>'+
+      '<div class="kpi feat"><div class="muted">Cumulative Net R</div><div class="kpi-v gold">'+(st.rCount?(st.totalR>=0?'+':'')+st.totalR.toFixed(1)+'R':'—')+'</div><div class="muted">Profit Factor '+(st.pf===null?'—':(st.pf===Infinity?'∞':st.pf.toFixed(2)))+'</div></div>'+
+      '<div class="kpi"><div class="muted">Timing MFE ≥ 1.6R</div><div class="kpi-v" style="color:var(--green)">'+(st.mfeRate===null?'—':st.mfeRate.toFixed(0)+'%')+'</div><div class="muted">'+st.mfeHit+' of '+st.mfeTot+' windows</div></div>'+
+      '<div class="kpi"><div class="muted">Invalid / Skipped</div><div class="kpi-v">'+(st.inv+st.skipped)+'</div><div class="muted">'+st.inv+' invalid · '+st.skipped+' skip</div></div>';
+    document.getElementById('b-curve').innerHTML=renderCurve(list);
+    document.getElementById('b-tiers').innerHTML=
+      '<div class="tier"><div class="muted">FREE PROOF</div><div class="kpi-v">$0 <span class="muted">/mo</span></div><ul><li>1–2 pre-market windows / week</li><li>Post-session chart recaps</li><li>Public verified scorecard</li></ul></div>'+
+      '<div class="tier feat"><div class="gold" style="font-size:11.5px;font-weight:700;letter-spacing:.1em">FOUNDING · FIRST 20</div><div class="kpi-v gold">$'+fp+' <span class="muted">/mo</span></div><div class="gold" style="font-size:12px">or $'+fq+' / 3 mo ($'+(fq/3).toFixed(2)+'/mo)</div><ul><li>Pre-market clocks sent before entry</li><li>Full daily NQ / ES / YM windows</li><li>DOL targets on validation</li><li>Rate locked while subscribed</li><li>USDT / Binance Pay accepted</li></ul></div>'+
+      '<div class="tier"><div class="muted">STANDARD DESK</div><div class="kpi-v">$'+sp+' <span class="muted">/mo</span></div><div class="muted" style="font-size:12px">or $'+sq+' / 3 mo ($'+(sq/3).toFixed(2)+'/mo)</div><ul><li>Opens after first 20 founding seats</li><li>Pre-market clocks sent before entry</li><li>Full daily NQ / ES / YM windows</li><li>DOL targets on validation</li><li>USDT / Binance Pay accepted</li></ul></div>';
+    document.getElementById('b-rows').innerHTML=list.slice().sort(function(a,b){return (b.date+(b.time||'')).localeCompare(a.date+(a.time||''))}).map(function(c){
+      return '<tr><td>'+esc(c.date)+'</td><td>'+(c.asset==='NONE'?'—':esc(c.time)+' ET')+'</td><td><strong>'+(c.asset==='NONE'?'— (Skip Day)':esc(c.asset))+'</strong>'+(c.contract?'<div class="muted" style="font-size:11px">'+esc(c.contract)+'</div>':'')+'</td><td>'+(c.asset==='NONE'?'—':esc(c.pivot)+' · '+esc(c.direction))+'</td><td><span class="pill p-'+esc(c.outcome)+'">'+esc(String(c.outcome).toUpperCase())+'</span></td><td style="text-align:right;font-family:monospace">'+(typeof c.rMultiple==='number'?(c.rMultiple>0?'+':'')+c.rMultiple.toFixed(1)+'R':'—')+'</td><td>'+esc(c.note||'')+'</td></tr>';
+    }).join('');
+    document.getElementById('b-disc').innerHTML='<strong>Risk Disclaimer:</strong> '+esc(data.disclaimer||'');
+  }
+
+  var emb=JSON.parse(document.getElementById('embedded-ledger').textContent);
+  render(emb,false);
+  if(location.protocol==='http:'||location.protocol==='https:'){
+    fetch('./ledger.json?t='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(d){render(d,true)}).catch(function(){});
+  }
+})();
+</script>
+</body>
+</html>
