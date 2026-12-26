@@ -116,6 +116,7 @@
   <section class="card">
     <h2 style="margin:0;font-size:20px">Access Tiers</h2>
     <div class="tiers" id="b-tiers"></div>
+    <p class="muted" style="margin:14px 0 0;font-size:12.5px;line-height:1.55"><strong style="color:#e6e8ee">Operating Schedule:</strong> Active Tuesday–Friday only — no Mondays and no NFP weeks. Selective skip days are announced upfront; no trades are ever forced.</p>
   </section>
 
   <section class="card" style="overflow-x:auto">
@@ -213,8 +214,8 @@
     document.getElementById('b-curve').innerHTML=renderCurve(list);
     document.getElementById('b-tiers').innerHTML=
       '<div class="tier"><div class="muted">FREE PROOF</div><div class="kpi-v">$0 <span class="muted">/mo</span></div><ul><li>1–2 pre-market windows / week</li><li>Post-session chart recaps</li><li>Public verified scorecard</li></ul></div>'+
-      '<div class="tier feat"><div class="gold" style="font-size:11.5px;font-weight:700;letter-spacing:.1em">FOUNDING · FIRST 20</div><div class="kpi-v gold">$'+fp+' <span class="muted">/mo</span></div><div class="gold" style="font-size:12px">or $'+fq+' / 3 mo ($'+(fq/3).toFixed(2)+'/mo)</div><ul><li>Pre-market clocks sent before entry</li><li>Full daily NQ / ES / YM windows</li><li>DOL targets on validation</li><li>Rate locked while subscribed</li><li>USDT / Binance Pay accepted</li></ul></div>'+
-      '<div class="tier"><div class="muted">STANDARD DESK</div><div class="kpi-v">$'+sp+' <span class="muted">/mo</span></div><div class="muted" style="font-size:12px">or $'+sq+' / 3 mo ($'+(sq/3).toFixed(2)+'/mo)</div><ul><li>Opens after first 20 founding seats</li><li>Pre-market clocks sent before entry</li><li>Full daily NQ / ES / YM windows</li><li>DOL targets on validation</li><li>USDT / Binance Pay accepted</li></ul></div>';
+      '<div class="tier feat"><div class="gold" style="font-size:11.5px;font-weight:700;letter-spacing:.1em">FOUNDING · FIRST 20</div><div class="kpi-v gold">$'+fp+' <span class="muted">/mo</span></div><div class="gold" style="font-size:12px">or $'+fq+' / 3 mo ($'+(fq/3).toFixed(2)+'/mo)</div><ul><li>Pre-market clocks sent before entry</li><li>Tue–Fri NQ / ES / YM windows</li><li>DOL targets on validation</li><li>Rate locked while subscribed</li><li>USDT / Binance Pay accepted</li></ul></div>'+
+      '<div class="tier"><div class="muted">STANDARD DESK</div><div class="kpi-v">$'+sp+' <span class="muted">/mo</span></div><div class="muted" style="font-size:12px">or $'+sq+' / 3 mo ($'+(sq/3).toFixed(2)+'/mo)</div><ul><li>Opens after first 20 founding seats</li><li>Pre-market clocks sent before entry</li><li>Tue–Fri NQ / ES / YM windows</li><li>DOL targets on validation</li><li>USDT / Binance Pay accepted</li></ul></div>';
     document.getElementById('b-rows').innerHTML=list.slice().sort(function(a,b){return (b.date+(b.time||'')).localeCompare(a.date+(a.time||''))}).map(function(c){
       return '<tr><td>'+esc(c.date)+'</td><td>'+(c.asset==='NONE'?'—':esc(c.time)+' ET')+'</td><td><strong>'+(c.asset==='NONE'?'— (Skip Day)':esc(c.asset))+'</strong>'+(c.contract?'<div class="muted" style="font-size:11px">'+esc(c.contract)+'</div>':'')+'</td><td>'+(c.asset==='NONE'?'—':esc(c.pivot)+' · '+esc(c.direction))+'</td><td><span class="pill p-'+esc(c.outcome)+'">'+esc(String(c.outcome).toUpperCase())+'</span></td><td style="text-align:right;font-family:monospace">'+(typeof c.rMultiple==='number'?(c.rMultiple>0?'+':'')+c.rMultiple.toFixed(1)+'R':'—')+'</td><td>'+esc(c.note||'')+'</td></tr>';
     }).join('');
