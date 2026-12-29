@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25",
+  "updatedAt": "2026-12-29",
   "brand": "MM999 | Time & Price Research",
   "handle": "@MMTIME999",
   "freeUrl": "https://t.me/MMTIME999",
@@ -23,15 +23,15 @@
     {
       "id": "seed-2026-10-21-skip",
       "date": "2026-10-21",
-      "time": "—",
+      "time": "\u2014",
       "asset": "NONE",
       "contract": "",
-      "pivot": "—",
-      "direction": "—",
+      "pivot": "\u2014",
+      "direction": "\u2014",
       "outcome": "skipped",
       "rMultiple": null,
       "mfeR": null,
-      "note": "Model flagged skip day — no asset traded; logged for discipline without affecting NQ/ES/YM stats."
+      "note": "Model flagged skip day \u2014 no asset traded; logged for discipline without affecting NQ/ES/YM stats."
     },
     {
       "id": "seed-2026-10-22-nq",
@@ -109,7 +109,7 @@
       "outcome": "invalidated",
       "rMultiple": 0,
       "mfeR": null,
-      "note": "ESZ2026 audited: Invalidated — stood down. Price collapsed to 6,896.75 (15:59); discipline saved capital."
+      "note": "ESZ2026 audited: Invalidated \u2014 stood down. Price collapsed to 6,896.75 (15:59); discipline saved capital."
     },
     {
       "id": "seed-2026-12-16-nq",
@@ -149,6 +149,32 @@
       "rMultiple": 6.71,
       "mfeR": 12.71,
       "note": "YMH2027 zero-delay 3-candle (flexible flip): EXACT rest-of-day low 49,779 (@ 10:23), 3rd-bar close 10:24 (49,813, risk 34 pts). TP1 50,041 hit 10:59 (+6.71R; MFE 50,245 = +12.71R)."
+    },
+    {
+      "id": "live-2026-12-29-es-0950",
+      "date": "2026-12-29",
+      "time": "09:50:14 AM",
+      "asset": "ES1!",
+      "contract": "ESH2027",
+      "pivot": "HIGH",
+      "direction": "SHORT",
+      "outcome": "loss",
+      "rMultiple": -1,
+      "mfeR": 0.33,
+      "note": "ESH2027 live pre-market call (05:48 AM ET, typo fixed 09:24 AM ET): 09:50 high 7,473.25, 09:51 close 7,469.50 (risk 3.75 pts). Swept 09:56 (-1R; high 7,479.50 @ 09:59). Also note TG typos: 7,400 SL & 7560.25 flip text."
+    },
+    {
+      "id": "live-2026-12-29-es-1044",
+      "date": "2026-12-29",
+      "time": "10:44:00 AM",
+      "asset": "ES1!",
+      "contract": "ESH2027",
+      "pivot": "HIGH",
+      "direction": "SHORT",
+      "outcome": "win",
+      "rMultiple": 3.79,
+      "mfeR": 6.93,
+      "note": "ESH2027 live additional window (posted 05:48 AM ET, alert 10:48 AM ET): 10:44\u201310:46 high 7,465.75, 3rd-bar close 7,462.25 (risk 3.50 pts). Obj 1 (7,449) hit 12:37 (+3.79R); live 10:19 AM target 7,441 hit 13:35 (+6.07R; MFE 7,438 = +6.93R). Backup 10:16 raw 7,468.75 wicked 7,469.00 (+0.25 pt) @ 10:39 (held w/ 2-tick buffer)."
     }
   ]
 }
