@@ -174,7 +174,7 @@
       "outcome": "win",
       "rMultiple": 3.79,
       "mfeR": 6.93,
-      "note": "ESH2027 live additional window (posted 05:48 AM ET, alert 10:48 AM ET): 10:44\u201310:46 high 7,465.75, 3rd-bar close 7,462.25 (risk 3.50 pts). Obj 1 (7,449) hit 12:37 (+3.79R); live 10:19 AM target 7,441 hit 13:35 (+6.07R; MFE 7,438 = +6.93R). Backup 10:16 raw 7,468.75 wicked 7,469.00 (+0.25 pt) @ 10:39 (held w/ 2-tick buffer)."
+      "note": "ESH2027 live (posted 05:48 AM ET): 10:16 backup TV execution Entry 7,468.50 / SL 7,469.50 (1.00 pt) held 10:39 high (7,469.00) -> 10:19 live target 7,441 hit 13:35 (+27.50R; MFE 7,438 = +30.50R). Conservative 3-bar log uses 10:44 window: high 7,465.75 / close 7,462.25 (3.50 pt SL) -> Obj 1 (7,449) +3.79R (7,441 = +6.07R)."
     }
   ]
 }
