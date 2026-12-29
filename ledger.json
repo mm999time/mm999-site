@@ -164,17 +164,17 @@
       "note": "ESH2027 live pre-market call (05:48 AM ET, typo fixed 09:24 AM ET): 09:50 high 7,473.25, 09:51 close 7,469.50 (risk 3.75 pts). Swept 09:56 (-1R; high 7,479.50 @ 09:59). Also note TG typos: 7,400 SL & 7560.25 flip text."
     },
     {
-      "id": "live-2026-12-29-es-1044",
+      "id": "live-2026-12-29-es-1016",
       "date": "2026-12-29",
-      "time": "10:44:00 AM",
+      "time": "10:16:00 AM",
       "asset": "ES1!",
       "contract": "ESH2027",
       "pivot": "HIGH",
       "direction": "SHORT",
       "outcome": "win",
-      "rMultiple": 3.79,
-      "mfeR": 6.93,
-      "note": "ESH2027 live (posted 05:48 AM ET): 10:16 backup TV execution Entry 7,468.50 / SL 7,469.50 (1.00 pt) held 10:39 high (7,469.00) -> 10:19 live target 7,441 hit 13:35 (+27.50R; MFE 7,438 = +30.50R). Conservative 3-bar log uses 10:44 window: high 7,465.75 / close 7,462.25 (3.50 pt SL) -> Obj 1 (7,449) +3.79R (7,441 = +6.07R)."
+      "rMultiple": 27.5,
+      "mfeR": 30.5,
+      "note": "ESH2027 live backup window (posted 05:48 AM ET, alert 10:12 AM ET; no-seconds rule = intra-bar/open entry): Entry 7,468.50 / SL 7,469.50 (1.00 pt, held 10:39 high 7,469.00) -> 10:19 live target 7,441 hit 13:35 (+27.50R; MFE 7,438 = +30.50R). Benchmarks: 10:16 open 7,467.00 (2.50-pt SL) = +10.40R to 7,441; 10:44 3-bar 7,462.25 (3.50-pt SL) = +3.79R Obj 1 / +6.07R to 7,441."
     }
   ]
 }
