@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-29",
+  "updatedAt": "2026-12-31",
   "brand": "MM999 | Time & Price Research",
   "handle": "@MMTIME999",
   "freeUrl": "https://t.me/MM999TIMING",
@@ -175,6 +175,45 @@
       "rMultiple": 27.5,
       "mfeR": 30.5,
       "note": "ESH2027 live backup window (posted 05:48 AM ET, alert 10:12 AM ET; no-seconds rule = intra-bar/open entry): Entry 7,468.50 / SL 7,469.50 (1.00 pt, held 10:39 high 7,469.00) -> 10:19 live target 7,441 hit 13:35 (+27.50R; MFE 7,438 = +30.50R). Benchmarks: 10:16 open 7,467.00 (2.50-pt SL) = +10.40R to 7,441; 10:44 3-bar 7,462.25 (3.50-pt SL) = +3.79R Obj 1 / +6.07R to 7,441."
+    },
+    {
+      "id": "live-2026-12-30-es-1025",
+      "date": "2026-12-30",
+      "time": "10:25:06 AM",
+      "asset": "ES1!",
+      "contract": "ESH2027",
+      "pivot": "HIGH",
+      "direction": "SHORT",
+      "outcome": "win",
+      "rMultiple": 25.71,
+      "mfeR": 29.38,
+      "note": "ESH2027 live (TG 08:10 AM ET / X 09:00 AM ET status/2138274036874351076; Target Dispatch TG 10:28 AM / X 10:37 AM status/2138298417419829596): 10:25 high 7,454.25 held as EXACT high of both Dec 30 & Dec 31. 3-bar close 10:27 (7,448.25, risk 6.00 pts): Obj 1 (7,378) hit Dec 30 13:54 (+11.71R); Obj 2 Runner (7,294) hit Dec 31 11:29 (+25.71R; MFE 7,272 @ Dec 31 12:54 = +29.38R). Open 7,454.00 w/ 1-pt buf (7,455.00) = +76R Obj 1 / +160R Obj 2."
+    },
+    {
+      "id": "live-2026-12-31-es-1025",
+      "date": "2026-12-31",
+      "time": "10:25:06 AM",
+      "asset": "ES1!",
+      "contract": "ESH2027",
+      "pivot": "LOW",
+      "direction": "LONG",
+      "outcome": "invalidated",
+      "rMultiple": 0,
+      "mfeR": null,
+      "note": "ESH2027 live Tier B (TG 07:06 AM ET / X 07:07 AM ET status/2138608094645191077): Transparently invalidated at 10:37 AM ET ('waiting for 10:52:00'). Stood down cleanly (0.00R) before drop to 7,272."
+    },
+    {
+      "id": "live-2026-12-31-es-1052",
+      "date": "2026-12-31",
+      "time": "10:52:00 AM",
+      "asset": "ES1!",
+      "contract": "ESH2027",
+      "pivot": "HIGH",
+      "direction": "SHORT",
+      "outcome": "win",
+      "rMultiple": 21.0,
+      "mfeR": 27.86,
+      "note": "ESH2027 live backup window (TG 07:06 AM ET / X 07:07 AM ET; bearish DOL target 7,284 & runner 7,234 posted 11:03 AM ET): 10:52\u201310:54 swing high 7,322.50, 3-bar close 7,320.75 (risk 1.75 pts \u2014 never swept). Prev-day target 7,294 hit 11:29 (+15.29R); DOL 1 (7,284) hit 12:36 (+21.00R; MFE 7,272 @ 12:54 = +27.86R; 7,234 runner not hit before 14:59 cutoff). 11:25 monitor also held 7,304.25 through 7,284."
     }
   ]
 }
